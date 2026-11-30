@@ -24,14 +24,8 @@ The goal is that the script **just works** on macOS on the first run. Every rule
 curl -s "https://docs.couchbase.com/cloud/management-api-reference/openapi.json" -o /tmp/capella-spec.json
 
 # Query any operation
-python3 -c "
-import json, sys
-spec = json.load(open('/tmp/capella-spec.json'))
-path = '/v4/organizations/{organizationId}/.../{resource}'
-op = spec['paths'][path]['put']  # or post, get, delete
-print('Request body:', json.dumps(op.get('requestBody',{}), indent=2))
-print('Responses:', json.dumps(op.get('responses',{}), indent=2))
-"
+jq --arg path '/v4/organizations/{organizationId}/.../{resource}' \
+  '.paths[$path].put | {requestBody, responses}' /tmp/capella-spec.json   # or .post / .get / .delete
 ```
 
 If the user has uploaded the spec JSON locally (e.g. `capella-management-api-spec.json`), use that. Otherwise fetch from the URL above. The spec covers all 169 API paths in the Capella Management API v4.0 and is the definitive reference — do not guess Content-Type or body format.
