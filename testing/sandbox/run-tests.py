@@ -103,7 +103,7 @@ def run_case(case, opts):
         "--output-format", "stream-json", "--verbose",
         "--dangerously-skip-permissions",
     ]
-    if not opts.github and opts.mcp_config:
+    if opts.install == "local" and opts.mcp_config:
         cmd += ["--mcp-config", opts.mcp_config, "--strict-mcp-config"]
 
     attempt = 0
@@ -171,8 +171,12 @@ def main():
     ap.add_argument("--repo", default="/work", help="repo root (default /work)")
     ap.add_argument("--mcp-config", dest="mcp_config",
                     help="MCP config file passed to the CLI (local mode)")
-    ap.add_argument("--github", action="store_true",
-                    help="skills/MCP come from the installed plugin (omit --mcp-config)")
+    ap.add_argument("--github", dest="install", action="store_const", const="github",
+                    default="local",
+                    help="skills/MCP come from the plugin installed from GitHub (omit --mcp-config)")
+    ap.add_argument("--plugin", dest="install", action="store_const", const="plugin",
+                    help="skills/MCP come from the plugin installed from this checkout "
+                         "(omit --mcp-config)")
     ap.add_argument("--smoke", action="store_true",
                     help="run only cases flagged \"smoke\": true (ignores tier bounds)")
     ap.add_argument("--scenarios", action="store_true",
@@ -203,7 +207,7 @@ def main():
         selection = "scenario cases (smoke + scenario)"
     else:
         selection = f"tiers {opts.tier_min}-{opts.tier_max}"
-    print(f"Repo: {opts.repo} | install: {'github' if opts.github else 'local'} "
+    print(f"Repo: {opts.repo} | install: {opts.install} "
           f"| selecting: {selection}")
 
     n_pass = n_fail = n_err = 0
@@ -250,7 +254,9 @@ def main():
             if note:
                 reasons.append(note)
             triggered = sorted(parsed["skills"]) or ["none"]
-            called = sorted(t.replace("mcp__couchbase__", "") for t in parsed["tools"]) or ["none"]
+            called = sorted(t.replace("mcp__plugin_couchbase_couchbase__", "")
+                            .replace("mcp__couchbase__", "")
+                            for t in parsed["tools"]) or ["none"]
             if passed:
                 n_pass += 1
                 print(f"  PASS  {case['name']}  [skill {triggered}, tools {called}]")

@@ -109,6 +109,9 @@ fi
 # the box: render an absolute-path .mcp.json from the repo's mcp.json with the
 # (now-finalized) CB_* resolved, passed via --mcp-config --strict-mcp-config.
 #   github skills: the installed plugin supplies the MCP server config instead.
+#   plugin skills: the plugin installed from /work supplies the MCP server; we fill
+#                  in its settings (userConfig) from the finalized CB_* here, the same
+#                  values a user would type into the /plugin configure dialog.
 # HARNESS_PREWIRE_MCP=0 (the `*-setup` targets) SKIPS this entirely so the REPL
 # starts with NO server connected — the state the couchbase-mcp-setup skill expects
 # to drive `claude mcp add` / config edits itself.
@@ -119,7 +122,15 @@ PREWIRE="${HARNESS_PREWIRE_MCP:-1}"
 # are only removed from what `claude` inherits (the skill re-supplies them).
 SEED_CB_ENV="${HARNESS_SEED_CB_ENV:-1}"
 MCP_ARGS=()
-if [ "$PREWIRE" = "0" ]; then
+if [ "$MODE" = "plugin" ]; then
+  # Values go in as JSON on stdin (read from the env by jq), never as arguments.
+  # read_only_mode is set only when CB_MCP_READ_ONLY_MODE is given; otherwise the
+  # plugin's own default (true) applies, which is what a new user gets.
+  jq -n '{connection_string: env.CB_CONNECTION_STRING, username: env.CB_USERNAME, password: env.CB_PASSWORD}
+         + (if (env.CB_MCP_READ_ONLY_MODE // "") != "" then {read_only_mode: env.CB_MCP_READ_ONLY_MODE} else {} end)' \
+    | claude plugin configure couchbase@couchbase-plugins --values-stdin >/dev/null
+  echo "==> Plugin settings filled in (connection string, username, password)"
+elif [ "$PREWIRE" = "0" ]; then
   echo "==> MCP NOT pre-wired (setup-flow mode) — connect it via the couchbase-mcp-setup skill"
 elif [ "$MODE" = "local" ]; then
   /opt/harness/scripts/mcp-config.gen.sh > "$MCP_CONFIG"
@@ -131,6 +142,22 @@ fi
 if [ "${CB_PROFILE:-local}" = "local" ]; then
   /opt/harness/scripts/wait-for-couchbase.sh
   /opt/harness/scripts/couchbase-init.sh
+fi
+
+# --- plugin mode: confirm the plugin's own MCP server starts ---
+# This is the plugin's locked launch (`uv run --frozen --no-build ...` from
+# .claude-plugin/plugin.json) with the settings above substituted in. Fail fast
+# rather than let every test case fail on a missing server.
+if [ "$MODE" = "plugin" ]; then
+  echo "==> Checking the plugin's MCP server starts (first start installs its locked packages)…"
+  mcp_status="$(claude mcp list 2>&1 | grep -F 'plugin:couchbase:couchbase' || true)"
+  if grep -q "Connected" <<<"$mcp_status"; then
+    echo "==> plugin:couchbase:couchbase connected"
+  else
+    echo "FATAL: the plugin's MCP server did not connect:" >&2
+    echo "    ${mcp_status:-plugin:couchbase:couchbase not listed by \`claude mcp list\`}" >&2
+    exit 1
+  fi
 fi
 
 # --- dispatch ---
@@ -187,6 +214,8 @@ case "${HARNESS_MODE:-sandbox}" in
     esac
     if [ "$MODE" = "github" ]; then
       RUNNER_ARGS+=(--github)              # plugin supplies skills + MCP server
+    elif [ "$MODE" = "plugin" ]; then
+      RUNNER_ARGS+=(--plugin)              # plugin from /work supplies skills + MCP server
     elif [ "$PREWIRE" != "0" ] && [ "$MODE" = "local" ] && [ -f "$MCP_CONFIG" ]; then
       RUNNER_ARGS+=(--mcp-config "$MCP_CONFIG")
     fi

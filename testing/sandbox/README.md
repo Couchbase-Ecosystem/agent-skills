@@ -43,6 +43,8 @@ make build
 | `make sandbox-setup-cold` | Like `sandbox-setup` but **no `CB_*` in the env either** — a true first-time setup. |
 | `make smoke` | **Automated** one-per-skill gate (headless `claude -p`) on a local cluster — fast, keep green. See below. |
 | `make scenarios` | **Automated** broader curated suite (headless) — `smoke` plus more cases per skill. See below. |
+| `make sandbox-plugin` | Interactive REPL with the **Claude Code plugin installed from this checkout** (its settings pre-filled for the local cluster). Open `/plugin configure couchbase@couchbase-plugins` to see the settings dialog. |
+| `make smoke-plugin` | **Automated** smoke gate through the Claude Code plugin from this checkout — run before releasing any change to `.claude-plugin/plugin.json`, `pyproject.toml` or `uv.lock`. See below. |
 | `make clean` | Tear down containers and drop the cluster volume. |
 
 > **Testing the *setup* skill.** The plain `sandbox` target **pre-wires** the
@@ -120,13 +122,20 @@ real OAuth-token inference (~4 `claude -p` calls for `smoke`, ~12 for `scenarios
   `claude setup-token` and update `.env`.)
 - **Skills (local mode, default):** `scripts/install-skills.sh` copies
   `/work/skills/<name>/` (with `references/`) into `~/.claude/skills/` so they
-  auto-trigger. **GitHub mode** (`SKILL_INSTALL_MODE=github`) installs the
-  published plugin from the marketplace instead.
+  auto-trigger. **Plugin mode** (`SKILL_INSTALL_MODE=plugin`, set by the
+  `*-plugin` targets) installs the Claude Code plugin from `/work` as a directory
+  marketplace, so it tests what a Claude Code user actually gets: the manifest, its
+  settings, and the locked `uv run --frozen` MCP server. **GitHub mode**
+  (`SKILL_INSTALL_MODE=github`) installs the published plugin from the marketplace
+  instead.
 - **MCP (local mode):** `scripts/mcp-config.gen.sh` renders the repo's
   `mcp.json` into an absolute-path `.mcp.json` with `CB_*` resolved, passed via
   `claude --mcp-config … --strict-mcp-config` (the `--strict` flag makes Claude
-  use *only* this file — no host/project `.mcp.json` can leak in). In GitHub mode
-  the plugin supplies the MCP server. The `*-setup` targets set
+  use *only* this file — no host/project `.mcp.json` can leak in). In plugin and
+  GitHub modes the plugin supplies the MCP server. In plugin mode the entrypoint
+  fills in the plugin's settings from the cluster's `CB_*` (as JSON on stdin to
+  `claude plugin configure --values-stdin`) and fails fast unless `claude mcp list`
+  shows `plugin:couchbase:couchbase` connected. The `*-setup` targets set
   `HARNESS_PREWIRE_MCP=0`, which **skips** this step so the `couchbase-mcp-setup`
   skill can register the server itself.
 - **Cluster:** in local mode the entrypoint **fixes** the cluster coordinates
@@ -149,6 +158,11 @@ real OAuth-token inference (~4 `claude -p` calls for `smoke`, ~12 for `scenarios
   Community Edition is license-clean and also loads `travel-sample`, but the
   **query Index Advisor is EE-only**, so optimizer recommendations that rely on it
   won't appear on a Community cluster. Override `CB_IMAGE` in `.env` to switch.
+- **Plugin mode skips `couchbase-mcp-setup`.** The plugin always provides a
+  connected server, so the setup skill's "nothing configured yet" cases don't apply;
+  `smoke-plugin` runs the other skills only. It also doesn't cover where the
+  password is stored: a container has no system keychain, so check that on a real
+  machine.
 - **GitHub-mode plugin commands.** The non-interactive `claude plugin ...`
   syntax in `install-skills.sh` may vary by CLI version — confirm with
   `claude plugin --help` if GitHub mode fails. Local mode is the primary path.
