@@ -103,7 +103,7 @@ The Claude Code plugin starts the server from a locked environment so the Claude
 
 To move to a new server release:
 
-1. Change the pin in `pyproject.toml`, then run `uv lock` and commit both files.
+1. Change the pin in `pyproject.toml`, then run `uv lock` and `./tools/check-lock-wheels.sh`, and commit both files. The check confirms every locked package has a pre-built wheel for macOS (Intel and Apple silicon), Linux and Windows on Python 3.11–3.14. The plugin launches with `--no-build`, so a missing wheel stops the server from starting on that platform. CI runs the same check.
 2. Update the same pin in `mcp.json` (Codex / Cursor / Copilot CLI), `gemini-extension.json`, the `couchbase-mcp-setup` references, and `testing/sandbox/`.
 3. Bump the plugin version in every manifest, including `.github/plugin/plugin.json`.
 
