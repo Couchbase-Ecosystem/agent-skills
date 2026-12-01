@@ -21,6 +21,8 @@ jobs:
       - name: Validate eval suite schema (no API)
         run: python3 tools/run-evals.py --dry-run
       - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.8"
       - name: Check uv.lock matches pyproject.toml
         run: uv lock --check
       - name: Check uv.lock installs from wheels on every platform

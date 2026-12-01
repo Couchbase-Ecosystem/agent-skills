@@ -20,8 +20,8 @@ The goal is that the script **just works** on macOS on the first run. Every rule
 **The OpenAPI spec is the source of truth.** It's bundled with this skill as `reference/capella-management-api-v4.json` — query it directly when generating API calls:
 
 ```bash
-jq --arg path '/v4/organizations/{organizationId}/.../{resource}' \
-  '.paths[$path].put | {requestBody, responses}' \
+jq -r --arg path '/v4/organizations/{organizationId}/.../{resource}' \
+  '.paths[$path].put | "Request body:", (.requestBody // {}), "Responses:", (.responses // {})' \
   reference/capella-management-api-v4.json   # or .post / .get / .delete
 ```
 

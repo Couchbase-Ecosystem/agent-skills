@@ -4,7 +4,7 @@
 spec (179 paths) — already on disk, no fetch needed. Read/grep it directly, e.g.:
 
 ```bash
-jq '.paths["/v4/organizations/{organizationId}/projects/{projectId}/clusters"].get | {summary, description}' \
+jq -r '.paths["/v4/organizations/{organizationId}/projects/{projectId}/clusters"].get | "\(.summary) \(.description)"' \
   reference/capella-management-api-v4.json
 ```
 
@@ -48,7 +48,7 @@ REST API spec (v4.0, Document/Session/Database Management/Attachment operations)
 disk, no fetch needed. Read/grep it directly, e.g.:
 
 ```bash
-jq '.paths["/{keyspace}/{docid}"].put | {summary, description}' \
+jq -r '.paths["/{keyspace}/{docid}"].put | .summary, .description' \
   reference/app-services-public-api.json
 ```
 
