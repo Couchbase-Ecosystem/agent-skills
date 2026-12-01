@@ -5,3 +5,6 @@
 
 /skills/    @Couchbase-Ecosystem/agent-skills-maintainers @ejscribner
 /mcp.json   @Couchbase-Ecosystem/agent-skills-maintainers @ejscribner
+/pyproject.toml @Couchbase-Ecosystem/agent-skills-maintainers @ejscribner
+/uv.lock    @Couchbase-Ecosystem/agent-skills-maintainers @ejscribner
+/server.py  @Couchbase-Ecosystem/agent-skills-maintainers @ejscribner

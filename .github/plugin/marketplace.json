@@ -7,13 +7,13 @@
   },
   "metadata": {
     "description": "Official Couchbase plugins (MCP Server + Skills) for GitHub Copilot CLI.",
-    "version": "0.1.2"
+    "version": "0.1.3"
   },
   "plugins": [
     {
       "name": "couchbase",
       "description": "Official Couchbase plugin (MCP Server + Skills). Connect to a live Couchbase cluster, explore data, run SQL++, optimize queries/indexes, and design data models via the Couchbase MCP server.",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "keywords": [
         "couchbase",
         "capella",
@@ -29,7 +29,7 @@
     {
       "name": "couchbase-mobile",
       "description": "Build a fully functioning always-on mobile app (iOS/Swift or Android/Kotlin) that keeps running with no internet connectivity. Provisions a Capella App Services backend — app data, users, roles, and access-control functions — then generates a runnable Couchbase Lite app with bidirectional cloud-to-edge data sync that reconciles when it reconnects.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "keywords": [
         "couchbase",
         "capella",

@@ -46,13 +46,13 @@ TLS server-cert validation:
 
 | | |
 |---|---|
-| Python | 3.11+ (only if running via `uvx`/source; not needed for Docker) |
+| Python | 3.11–3.14 (needed for the Claude Code plugin, `uvx`, or source; not needed for Docker). The Claude Code plugin uses an already-installed Python and won't download one |
 | Couchbase Server | 7.2+ (8.0+ required for `list_indexes`) |
 | Runtime | `uv`/`uvx` **or** Docker |
 | PyPI package | `couchbase-mcp-server` |
 | Docker image | `couchbaseecosystem/mcp-server-couchbase` (also `mcp/couchbase` on the Docker MCP catalog) |
 | Version check | `uvx --from "couchbase-mcp-server==1.1.0" couchbase-mcp-server --version` |
 
-> **First-launch latency:** on a cold cache `uvx` resolves and downloads the package before the server starts, so the first launch (or the first after a cache prune) can be slow enough to miss the client's MCP startup window — the tools then appear only on a later restart. For deterministic startups, `uv tool install "couchbase-mcp-server==1.1.0"` or pre-warm with the version-check command above, and/or launch with a larger `MCP_TIMEOUT` (ms). See SKILL.md → Troubleshooting.
+> **First-launch latency:** on a cold cache the launcher (`uv run` for the Claude Code plugin, `uvx` elsewhere) downloads the server's packages before it starts, so the first launch (or the first after a cache prune) can be slow enough to miss the client's MCP startup window — the tools then appear only on a later restart. For deterministic startups, `uv tool install "couchbase-mcp-server==1.1.0"` or pre-warm with the version-check command above, and/or launch with a larger `MCP_TIMEOUT` (ms). See SKILL.md → Troubleshooting.
 
 Unsupported services (no tools): Analytics, Sync Gateway, Couchbase Lite, Capella AI Services.

@@ -2,7 +2,7 @@
 
 The Couchbase MCP server is a standard MCP server — it works with **any MCP-compatible client**, not only the ones below. Every client registers it the same way: a server entry with a `command` (`uvx`), `args`, and an `env` map holding `CB_CONNECTION_STRING` / `CB_USERNAME` / `CB_PASSWORD`. The blocks below differ only in *where* that entry lives and minor syntax (notably VS Code's top-level key). For a client not listed here, drop the same entry into its MCP config file.
 
-How to register the Couchbase MCP server in each harness, plus launch alternatives. The default launch command is `uvx --from "couchbase-mcp-server==1.1.0" couchbase-mcp-server` — pinned to an exact version, as the Claude plugin directory requires for `uvx` launchers. To upgrade, change the pin (in `mcp.json` and here) to a newer exact release. The server's own `CB_MCP_READ_ONLY_MODE` default is `true` (read-only), but on the routes below **always set `CB_MCP_READ_ONLY_MODE` explicitly** rather than relying on it, so the access level is visible in the config.
+How to register the Couchbase MCP server in each harness, plus launch alternatives. The default launch command for manual setups is `uvx --from "couchbase-mcp-server==1.1.0" couchbase-mcp-server`, pinned to an exact version. The Claude Code plugin doesn't use `uvx`: it runs the same release from a fully locked environment (`pyproject.toml` + `uv.lock` + `server.py` at the plugin root, started with `uv run --frozen`). To upgrade, change the pin in `pyproject.toml` (then run `uv lock`), `mcp.json`, `gemini-extension.json`, and here. The server's own `CB_MCP_READ_ONLY_MODE` default is `true` (read-only), but on the routes below **always set `CB_MCP_READ_ONLY_MODE` explicitly** rather than relying on it, so the access level is visible in the config.
 
 ## Claude Code
 
@@ -23,22 +23,21 @@ Set `CB_MCP_READ_ONLY_MODE` **explicitly** as shown — don't omit it. The serve
 
 **Scopes** (highest precedence first; a same-named server in a higher scope wins outright — entries are *not* merged): `local` (default, this project only — **recommended for credentials**) › `project` (writes a committed `.mcp.json` — **don't put secrets here**) › `user` (all your projects) › plugin-provided. Because `local` outranks the plugin, this registration overrides the plugin's bundled `couchbase` server, so it works the same whether or not the plugin is installed — and needs no `${CB_*}` shell exports.
 
-### Alternative — the plugin's bundled template
+### With the Couchbase plugin — its settings dialog
 
-If you installed the Couchbase plugin, its bundled `mcp.json` defines `couchbase` and pins the safety defaults; the server inherits `CB_CONNECTION_STRING`, `CB_USERNAME`, and `CB_PASSWORD` from the environment Claude Code is launched in. This route means the credentials live as environment variables, so **scope them to the project** — use a git-ignored `.envrc` loaded by `direnv` rather than a global `~/.zshrc` export:
+If you installed the Couchbase plugin, it already defines `couchbase` and pins the safety defaults. Claude Code asks for the connection values in the plugin's settings dialog when you install or enable it; reopen the dialog any time with:
 
-```bash
-# .envrc (git-ignored) — run `direnv allow` once, then restart Claude Code
-export CB_CONNECTION_STRING="couchbases://cb.abc.cloud.couchbase.com"
-export CB_USERNAME="app_user"
-export CB_PASSWORD="…"
-# optional — the bundled mcp.json passes these through if set:
-# export CB_MCP_READ_ONLY_MODE="false"               # allow writes — the only switch you need here (default: true)
-# export CB_MCP_DISABLED_TOOLS="tool_a,tool_b"        # drop specific tools
-# export CB_MCP_CONFIRMATION_REQUIRED_TOOLS="tool_c"  # require confirmation before running
+```
+/plugin configure couchbase@couchbase-plugins
 ```
 
-A global `~/.zshrc` export also works but is visible to every shell, subprocess, and project and persists indefinitely — keep it to throwaway local clusters, not Capella or production credentials. Apply with `/reload-plugins` or by restarting.
+(Use the marketplace name you installed from if it isn't `couchbase-plugins`.) Fill in **Connection string**, **Database username**, and **Database password**, and leave **Read-only mode** on unless you want writes; **Disabled tools** and **Tools that need confirmation** take comma-separated tool names. The password is stored in the system keychain, the values are injected only into the server process, and the plugin does **not** read `CB_*` from your shell. Apply with `/reload-plugins`.
+
+The plugin runs the server from its own locked environment (`uv run --frozen` against the bundled `uv.lock`), so it needs [`uv`](https://docs.astral.sh/uv/getting-started/installation/) and an installed Python 3.11–3.14; it won't download Python itself.
+
+### Codex / Cursor plugin — the bundled `mcp.json`
+
+The Codex and Cursor plugins use the bundled `mcp.json`, which launches the server with `uvx` and passes `CB_CONNECTION_STRING`, `CB_USERNAME`, and `CB_PASSWORD` (plus the optional safety vars, read-only defaulting to `true`) through from the environment the client is launched in. **Scope them to the project** — a git-ignored `.envrc` loaded by `direnv` — rather than a global `~/.zshrc` export, which is visible to every shell, subprocess, and project. Fully restart the client to pick up changes. A GUI-launched client may not inherit your shell at all; in that case write the values into its MCP config instead (sections below).
 
 ## Codex
 

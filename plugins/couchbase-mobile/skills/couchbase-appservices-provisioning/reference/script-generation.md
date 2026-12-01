@@ -17,18 +17,15 @@ The goal is that the script **just works** on macOS on the first run. Every rule
 - `GET /clusters/freeTier/{clusterId}` — requires the UUID, not just the singleton path.
 - `POST /appEndpoints` — returns 201 with **no body**; must GET separately to retrieve `publicURL` and `adminURL`.
 
-**The OpenAPI spec is the source of truth.** The spec is publicly available — fetch it directly when generating API calls:
+**The OpenAPI spec is the source of truth.** It's bundled with this skill as `reference/capella-management-api-v4.json` — query it directly when generating API calls:
 
 ```bash
-# Download the spec on demand (do not bundle with the skill)
-curl -s "https://docs.couchbase.com/cloud/management-api-reference/openapi.json" -o /tmp/capella-spec.json
-
-# Query any operation
 jq --arg path '/v4/organizations/{organizationId}/.../{resource}' \
-  '.paths[$path].put | {requestBody, responses}' /tmp/capella-spec.json   # or .post / .get / .delete
+  '.paths[$path].put | {requestBody, responses}' \
+  reference/capella-management-api-v4.json   # or .post / .get / .delete
 ```
 
-If the user has uploaded the spec JSON locally (e.g. `capella-management-api-spec.json`), use that. Otherwise fetch from the URL above. The spec covers all 169 API paths in the Capella Management API v4.0 and is the definitive reference — do not guess Content-Type or body format.
+If the user has uploaded a newer spec JSON locally (e.g. `capella-management-api-spec.json`), use that. See `management-api.md` for when a live copy is worth fetching. The spec covers all 169 API paths in the Capella Management API v4.0 and is the definitive reference — do not guess Content-Type or body format.
 
 ### bash correctness rules
 

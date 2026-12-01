@@ -97,6 +97,16 @@ Two runners exercise a skill's behavior — see [`testing/README.md`](./testing/
   `make smoke` / `make scenarios` tests that verify skill **triggering** and real
   **MCP tool calls**.
 
+## Upgrading the MCP server
+
+The Claude Code plugin starts the server from a locked environment so the Claude plugin directory can confirm exactly which Python code runs: `pyproject.toml` pins `couchbase-mcp-server`, `uv.lock` pins every dependency with hashes, and `.claude-plugin/plugin.json` launches `server.py` with `uv run --frozen`. Don't switch the Claude plugin back to a `uvx` launcher; the directory refuses it even at an exact version.
+
+To move to a new server release:
+
+1. Change the pin in `pyproject.toml`, then run `uv lock` and commit both files.
+2. Update the same pin in `mcp.json` (Codex / Cursor), `gemini-extension.json`, the `couchbase-mcp-setup` references, and `testing/sandbox/`.
+3. Bump the plugin version in every manifest.
+
 ## Reviewing a skill
 
 Use the `tools/review-skill` meta-tool to structurally validate and quality-check a skill before publishing.

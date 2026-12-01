@@ -1,6 +1,6 @@
 {
   "name": "couchbase",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Official Couchbase plugin (MCP Server + Skills). Connect to a live Couchbase cluster, explore data, write and run SQL++ queries, optimize queries and GSI indexes, and design data models — grounded in your real cluster via the Couchbase MCP server.",
   "author": {
     "name": "Couchbase",
@@ -19,5 +19,68 @@
     "sql++"
   ],
   "skills": "./skills/",
-  "mcpServers": "./mcp.json"
+  "userConfig": {
+    "connection_string": {
+      "type": "string",
+      "title": "Connection string",
+      "description": "Couchbase cluster connection string: couchbases://… for Capella (TLS required), couchbase://localhost for a local cluster.",
+      "required": true
+    },
+    "username": {
+      "type": "string",
+      "title": "Database username",
+      "description": "A database user. On Capella this is the Cluster Access name, not your Capella UI login.",
+      "required": true
+    },
+    "password": {
+      "type": "string",
+      "title": "Database password",
+      "description": "Password for the database user. Stored in your system keychain.",
+      "sensitive": true,
+      "required": true
+    },
+    "read_only_mode": {
+      "type": "boolean",
+      "title": "Read-only mode",
+      "description": "Block all writes (KV mutations, data-modifying SQL++ and DDL). Leave on unless you want the agent to change data.",
+      "default": true
+    },
+    "disabled_tools": {
+      "type": "string",
+      "title": "Disabled tools (optional)",
+      "description": "Comma-separated MCP tool names to turn off entirely.",
+      "default": ""
+    },
+    "confirmation_required_tools": {
+      "type": "string",
+      "title": "Tools that need confirmation (optional)",
+      "description": "Comma-separated MCP tool names that must be confirmed before each run.",
+      "default": ""
+    }
+  },
+  "mcpServers": {
+    "couchbase": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--project",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "--frozen",
+        "--isolated",
+        "--no-dev",
+        "--no-build",
+        "--no-config",
+        "--no-python-downloads",
+        "${CLAUDE_PLUGIN_ROOT}/server.py"
+      ],
+      "env": {
+        "CB_CONNECTION_STRING": "${user_config.connection_string}",
+        "CB_USERNAME": "${user_config.username}",
+        "CB_PASSWORD": "${user_config.password}",
+        "CB_MCP_READ_ONLY_MODE": "${user_config.read_only_mode}",
+        "CB_MCP_DISABLED_TOOLS": "${user_config.disabled_tools}",
+        "CB_MCP_CONFIRMATION_REQUIRED_TOOLS": "${user_config.confirmation_required_tools}"
+      }
+    }
+  }
 }
