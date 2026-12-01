@@ -35,9 +35,9 @@ If you installed the Couchbase plugin, it already defines `couchbase` and pins t
 
 The plugin runs the server from its own locked environment (`uv run --frozen` against the bundled `uv.lock`), so it needs [`uv`](https://docs.astral.sh/uv/getting-started/installation/) and an installed Python 3.11–3.14; it won't download Python itself.
 
-### Codex / Cursor plugin — the bundled `mcp.json`
+### Codex / Cursor / Copilot CLI plugin — the bundled `mcp.json`
 
-The Codex and Cursor plugins use the bundled `mcp.json`, which launches the server with `uvx` and passes `CB_CONNECTION_STRING`, `CB_USERNAME`, and `CB_PASSWORD` (plus the optional safety vars, read-only defaulting to `true`) through from the environment the client is launched in. **Scope them to the project** — a git-ignored `.envrc` loaded by `direnv` — rather than a global `~/.zshrc` export, which is visible to every shell, subprocess, and project. Fully restart the client to pick up changes. A GUI-launched client may not inherit your shell at all; in that case write the values into its MCP config instead (sections below).
+The Codex, Cursor, and GitHub Copilot CLI plugins use the bundled `mcp.json`, which launches the server with `uvx` and passes `CB_CONNECTION_STRING`, `CB_USERNAME`, and `CB_PASSWORD` (plus the optional safety vars, read-only defaulting to `true`) through from the environment the client is launched in. **Scope them to the project** — a git-ignored `.envrc` loaded by `direnv` — rather than a global `~/.zshrc` export, which is visible to every shell, subprocess, and project. Fully restart the client to pick up changes. A GUI-launched client may not inherit your shell at all; in that case write the values into its MCP config instead (sections below).
 
 ## Codex
 

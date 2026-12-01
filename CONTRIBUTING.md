@@ -104,8 +104,10 @@ The Claude Code plugin starts the server from a locked environment so the Claude
 To move to a new server release:
 
 1. Change the pin in `pyproject.toml`, then run `uv lock` and commit both files.
-2. Update the same pin in `mcp.json` (Codex / Cursor), `gemini-extension.json`, the `couchbase-mcp-setup` references, and `testing/sandbox/`.
-3. Bump the plugin version in every manifest.
+2. Update the same pin in `mcp.json` (Codex / Cursor / Copilot CLI), `gemini-extension.json`, the `couchbase-mcp-setup` references, and `testing/sandbox/`.
+3. Bump the plugin version in every manifest, including `.github/plugin/plugin.json`.
+
+Copilot CLI reads `.github/plugin/plugin.json` before `.claude-plugin/plugin.json`, so it keeps the `mcp.json` launcher and environment-based credentials. Keep the shared fields (name, description, keywords) of the two manifests in step.
 
 ## Reviewing a skill
 
