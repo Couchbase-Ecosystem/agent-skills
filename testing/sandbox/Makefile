@@ -2,7 +2,7 @@
 # real Claude Code CLI. Usage: make <target>
 COMPOSE := docker compose
 
-.PHONY: help build sandbox sandbox-remote sandbox-setup sandbox-setup-remote sandbox-setup-cold smoke scenarios clean ensure-env
+.PHONY: help build sandbox sandbox-remote sandbox-setup sandbox-setup-remote sandbox-setup-cold sandbox-plugin smoke scenarios smoke-plugin clean ensure-env
 
 help:
 	@echo "Targets:"
@@ -14,6 +14,8 @@ help:
 	@echo "  sandbox-setup-cold   Like sandbox-setup but NO CB_* in the env either — a true first-time setup"
 	@echo "  smoke           Automated one-per-skill gate (headless) — fast, keep green"
 	@echo "  scenarios       Automated broader curated suite (headless) — smoke + more cases"
+	@echo "  sandbox-plugin  REPL with the Claude Code plugin installed from this checkout (local cluster)"
+	@echo "  smoke-plugin    Smoke gate through the Claude Code plugin from this checkout (headless)"
 	@echo "  clean           Tear down containers + the local cluster volume"
 
 ensure-env:
@@ -96,6 +98,26 @@ smoke scenarios: ensure-env
 	  -e HARNESS_TEST_ARGS="--skill couchbase-mcp-setup" \
 	  runner || rc=1; \
 	exit $$rc
+
+# Claude Code plugin targets: install the plugin from this checkout (/work as a
+# directory marketplace) instead of copying skills + pre-wiring mcp.json. This
+# exercises what a Claude Code user actually gets: .claude-plugin/plugin.json, its
+# userConfig settings (filled in by the entrypoint from the local cluster's creds)
+# and the locked `uv run --frozen` MCP server. Run smoke-plugin before releasing any
+# change to the plugin manifest, pyproject.toml or uv.lock.
+#
+# smoke-plugin skips couchbase-mcp-setup: the plugin always provides a connected
+# server, so the setup skill's "nothing configured yet" cases don't apply.
+sandbox-plugin: ensure-env
+	$(COMPOSE) --profile local run --rm \
+	  -e HARNESS_MODE=sandbox -e CB_PROFILE=local -e SKILL_INSTALL_MODE=plugin \
+	  runner
+
+smoke-plugin: ensure-env
+	$(COMPOSE) --profile local run --rm \
+	  -e HARNESS_MODE=test -e CB_PROFILE=local -e SKILL_INSTALL_MODE=plugin \
+	  -e HARNESS_TEST_SELECT=smoke -e HARNESS_TEST_ARGS="--skip-skill couchbase-mcp-setup" \
+	  runner
 
 clean:
 	-$(COMPOSE) --profile local down -v --remove-orphans
