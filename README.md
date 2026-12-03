@@ -20,7 +20,7 @@ Couchbase Server data skills operate on a live cluster through the Couchbase MCP
 
 ### Prerequisites
 
-Data skills need the **Couchbase MCP server**. It acts on a live cluster and can be installed via [`uv`](https://docs.astral.sh/uv/) (`uvx`) or Docker. For first-time configuration, use the `couchbase-mcp-setup` skill, or see the [MCP server docs](https://github.com/couchbase/mcp-server-couchbase#readme).
+Data skills need the **Couchbase MCP server**. It acts on a live cluster. The Claude Code plugin runs it from a locked [`uv`](https://docs.astral.sh/uv/) environment, so it needs `uv` and Python 3.11–3.14 installed; other harnesses launch it with `uvx` or Docker. For first-time configuration, use the `couchbase-mcp-setup` skill, or see the [MCP server docs](https://github.com/couchbase/mcp-server-couchbase#readme).
 
 Enterprise support for the Couchbase MCP Server is available by licensing Couchbase AI Data Plane, which also entitles use and enterprise support of Couchbase Agent Memory and Couchbase Agent Catalog.
 
@@ -39,7 +39,7 @@ The repo at [`Couchbase-Ecosystem/agent-skills`](https://github.com/Couchbase-Ec
 | **GitHub Copilot CLI** | Within a Copilot CLI session: `/plugin marketplace add Couchbase-Ecosystem/agent-skills`, then `/plugin install couchbase@couchbase-plugins` (restart to activate the MCP server) |
 | **Cursor** | Add `Couchbase-Ecosystem/agent-skills` as a plugin marketplace, then install `couchbase` via `/add-plugin` or the marketplace UI |
 
-After installing, run the **`couchbase-mcp-setup`** skill to connect to your cluster — it walks you through setting the `CB_*` environment variables (`CB_CONNECTION_STRING`, `CB_USERNAME`, `CB_PASSWORD`) per harness.
+After installing, connect to your cluster. In **Claude Code**, the plugin asks for the connection string, username, and password when you enable it (reopen with `/plugin configure couchbase@couchbase-plugins`); the password is stored in your system keychain. Elsewhere, run the **`couchbase-mcp-setup`** skill — it walks you through setting `CB_CONNECTION_STRING`, `CB_USERNAME`, and `CB_PASSWORD` per harness.
 
 #### Install each skill manually (Claude Desktop)
 

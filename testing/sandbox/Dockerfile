@@ -29,10 +29,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         jq git curl ca-certificates python3 \
     && rm -rf /var/lib/apt/lists/*
 
-# uv / uvx → installed to a global path so the non-root user can run them.
-RUN curl -LsSf https://astral.sh/uv/install.sh \
-      | env UV_INSTALL_DIR=/usr/local/bin INSTALLER_NO_MODIFY_PATH=1 sh \
-    && mkdir -p /opt/uv-cache \
+# uv / uvx → copied from uv's official image at a pinned version, into a global path
+# so the non-root user can run them. (No download-and-run installer: the repo ships
+# inside the Claude plugin, and the plugin directory flags `curl … | sh`.)
+COPY --from=ghcr.io/astral-sh/uv:0.13.8 /uv /uvx /usr/local/bin/
+RUN mkdir -p /opt/uv-cache \
     && uvx --version
 
 # Pre-warm the MCP server into the shared uv cache so the sandbox doesn't need

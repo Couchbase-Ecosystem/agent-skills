@@ -4,12 +4,8 @@
 spec (179 paths) — already on disk, no fetch needed. Read/grep it directly, e.g.:
 
 ```bash
-python3 -c "
-import json
-d = json.load(open('reference/capella-management-api-v4.json'))
-op = d['paths']['/v4/organizations/{organizationId}/projects/{projectId}/clusters']['get']
-print(op['summary'], op['description'])
-"
+jq -r '.paths["/v4/organizations/{organizationId}/projects/{projectId}/clusters"].get | "\(.summary) \(.description)"' \
+  reference/capella-management-api-v4.json
 ```
 
 **Only fall back to a live fetch if the bundled file is missing or you suspect it's stale**
@@ -52,13 +48,8 @@ REST API spec (v4.0, Document/Session/Database Management/Attachment operations)
 disk, no fetch needed. Read/grep it directly, e.g.:
 
 ```bash
-python3 -c "
-import json
-d = json.load(open('reference/app-services-public-api.json'))
-op = d['paths']['/{keyspace}/{docid}']['put']
-print(op['summary'])
-print(op['description'])
-"
+jq -r '.paths["/{keyspace}/{docid}"].put | .summary, .description' \
+  reference/app-services-public-api.json
 ```
 
 **Only fall back to a live fetch if the bundled file is missing or you suspect it's stale:**

@@ -1,0 +1,23 @@
+# Locked runtime for the Couchbase MCP server launched by the Claude Code plugin.
+#
+# The Claude plugin directory only accepts a Python MCP server whose full dependency
+# tree is pinned, so .claude-plugin/plugin.json starts it with:
+#   uv run --project ${CLAUDE_PLUGIN_ROOT} --frozen --isolated --no-dev --no-build \
+#     --no-config --no-python-downloads ${CLAUDE_PLUGIN_ROOT}/server.py
+# `--frozen` installs exactly what uv.lock names (with hashes) and never re-resolves.
+#
+# To upgrade the server: change the pin below, run `uv lock`, and commit both files.
+# Keep the pin in step with mcp.json, gemini-extension.json and the setup skill's docs.
+[project]
+name = "couchbase-claude-plugin"
+version = "0.1.3"
+description = "Pinned runtime for the Couchbase MCP server bundled with the Couchbase Claude Code plugin."
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    "couchbase-mcp-server==1.1.0",
+    # Not used directly: holds back a dependency of couchbase-operational-insights and fastmcp.
+    # cryptography 49+ ships macOS wheels for Apple silicon only, so with --no-build an
+    # Intel Mac can't install it. 48.x still ships a universal2 wheel. Lift this cap only
+    # once a newer release has Intel macOS wheels again (check with tools/check-lock-wheels.sh).
+    "cryptography>=46,<49",
+]

@@ -97,12 +97,7 @@ Output the `CREATE INDEX` DDL and have the user paste it into the Query Workbenc
 
 **Option B: run via run_sql_plus_plus_query with write mode**
 
-```bash
-# Restart the MCP server with read-only mode off
-CB_MCP_READ_ONLY_MODE=false uv run server.py
-```
-
-Then run the DDL with explicit user approval. See `references/index-ddl.md` for the full `CREATE INDEX` syntax.
+Ask the user to turn read-only mode off in their MCP server config and reload it. In the Claude Code plugin, that's the **Read-only mode** toggle in `/plugin configure couchbase@<marketplace>`. On a `claude mcp add` or config-file setup, it's `CB_MCP_READ_ONLY_MODE="false"`. Then run the DDL with explicit user approval, and suggest switching read-only back on afterwards. See `references/index-ddl.md` for the full `CREATE INDEX` syntax.
 
 ## Step 5 — Verify
 
