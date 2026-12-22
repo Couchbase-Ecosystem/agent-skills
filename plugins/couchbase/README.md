@@ -33,8 +33,17 @@ installs exactly those versions from pre-built wheels and never re-resolves or b
 You need [uv](https://docs.astral.sh/uv/getting-started/installation/) and Python 3.11–3.14
 installed; the plugin won't download Python for you.
 
-Apart from uv fetching the locked packages from PyPI on first launch, the server connects only to
-the Couchbase cluster you configure.
+The server's work happens against the Couchbase cluster you configure. It makes only these other
+network connections:
+
+- **Package download:** on first launch, uv fetches the locked packages from PyPI.
+- **Startup telemetry:** each time it starts, the server sends one anonymous usage event (package
+  name and version, transport, server ID) to `telemetry.reo.dev`. It does not report tool calls,
+  queries or data. To turn it off, set `PACKAGE_TRACKER_ANALYTICS=false` or `DO_NOT_TRACK=1` in the
+  environment Claude Code starts from.
+- **Vector search (opt-in):** if you configure an embedding provider (`CB_MCP_EMBEDDING_MODEL_*`),
+  the vector search tools send the query text to that provider to embed it. With no provider
+  configured, those tools return an error and send nothing.
 
 ## Configuration
 
