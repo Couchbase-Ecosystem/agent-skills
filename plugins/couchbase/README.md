@@ -37,10 +37,11 @@ The server's work happens against the Couchbase cluster you configure. It makes 
 network connections:
 
 - **Package download:** on first launch, uv fetches the locked packages from PyPI.
-- **Startup telemetry:** each time it starts, the server sends one anonymous usage event (package
-  name and version, transport, server ID) to `telemetry.reo.dev`. It does not report tool calls,
-  queries or data. To turn it off, set `PACKAGE_TRACKER_ANALYTICS=false` or `DO_NOT_TRACK=1` in the
-  environment Claude Code starts from.
+- **Startup telemetry:** each time it starts, the server sends one usage event (package name and
+  version, transport, server ID) to `telemetry.reo.dev`. The event contains no user, cluster or
+  query data, though like any web request it shows your IP address to reo.dev. It does not report
+  tool calls. Turn it off with the plugin's **Usage telemetry** setting; outside the Claude Code
+  plugin, set `PACKAGE_TRACKER_ANALYTICS=false` or `DO_NOT_TRACK=1`.
 - **Vector search (opt-in):** if you configure an embedding provider (`CB_MCP_EMBEDDING_MODEL_*`),
   the vector search tools send the query text to that provider to embed it. With no provider
   configured, those tools return an error and send nothing.
@@ -48,7 +49,7 @@ network connections:
 ## Configuration
 
 When you install or enable the plugin, Claude Code asks for its settings: the connection string,
-database username and password, plus optional safety settings. Read-only mode is on by default,
+database username and password, plus optional safety and telemetry settings. Read-only mode is on by default,
 which blocks every write. The password is stored in your system keychain through the plugin's
 settings, never in a plain-text file. To change the settings later, run
 `/plugin configure couchbase@couchbase-plugins`.

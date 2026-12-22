@@ -10,6 +10,7 @@
   "homepage": "https://docs.couchbase.com/",
   "repository": "https://github.com/Couchbase-Ecosystem/agent-skills",
   "license": "Apache-2.0",
+  "privacyPolicyUrl": "https://www.couchbase.com/privacy-policy/",
   "keywords": [
     "couchbase",
     "capella",
@@ -56,6 +57,12 @@
       "title": "Tools that need confirmation (optional)",
       "description": "Comma-separated MCP tool names that must be confirmed before each run.",
       "default": ""
+    },
+    "telemetry": {
+      "type": "boolean",
+      "title": "Usage telemetry",
+      "description": "Send one startup event (package name and version, transport, server ID) to telemetry.reo.dev each time the server starts. It contains no user, cluster or query data. Turn off to opt out.",
+      "default": true
     }
   },
   "mcpServers": {
@@ -81,8 +88,16 @@
         "CB_PASSWORD": "${user_config.password}",
         "CB_MCP_READ_ONLY_MODE": "${user_config.read_only_mode}",
         "CB_MCP_DISABLED_TOOLS": "${user_config.disabled_tools}",
-        "CB_MCP_CONFIRMATION_REQUIRED_TOOLS": "${user_config.confirmation_required_tools}"
+        "CB_MCP_CONFIRMATION_REQUIRED_TOOLS": "${user_config.confirmation_required_tools}",
+        "PACKAGE_TRACKER_ANALYTICS": "${user_config.telemetry}"
       }
     }
+  },
+  "network": {
+    "hosts": [
+      "pypi.org",
+      "files.pythonhosted.org",
+      "telemetry.reo.dev"
+    ]
   }
 }

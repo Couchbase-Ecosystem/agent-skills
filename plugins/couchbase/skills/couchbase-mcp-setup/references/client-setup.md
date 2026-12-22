@@ -31,7 +31,7 @@ If you installed the Couchbase plugin, it already defines `couchbase` and pins t
 /plugin configure couchbase@couchbase-plugins
 ```
 
-(Use the marketplace name you installed from if it isn't `couchbase-plugins`.) Fill in **Connection string**, **Database username**, and **Database password**, and leave **Read-only mode** on unless you want writes; **Disabled tools** and **Tools that need confirmation** take comma-separated tool names. The password is stored in the system keychain, the values are injected only into the server process, and the plugin does **not** read `CB_*` from your shell. Apply with `/reload-plugins`.
+(Use the marketplace name you installed from if it isn't `couchbase-plugins`.) Fill in **Connection string**, **Database username**, and **Database password**, and leave **Read-only mode** on unless you want writes; **Disabled tools** and **Tools that need confirmation** take comma-separated tool names. Turn off **Usage telemetry** to stop the server's startup usage event. The password is stored in the system keychain, the values are injected only into the server process, and the plugin does **not** read `CB_*` from your shell. Apply with `/reload-plugins`.
 
 The plugin runs the server from its own locked environment (`uv run --frozen` against the bundled `uv.lock`), so it needs [`uv`](https://docs.astral.sh/uv/getting-started/installation/) and an installed Python 3.11–3.14; it won't download Python itself.
 

@@ -19,6 +19,5 @@
     "sql++"
   ],
   "skills": "./skills/",
-  "mcpServers": "./mcp.json",
-  "logo": "./.claude-plugin/icon.png"
+  "mcpServers": "./mcp.json"
 }
