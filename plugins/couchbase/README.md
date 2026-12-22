@@ -17,10 +17,11 @@ grounded in your actual schema, data and indexes rather than guesses from traini
 
 ## Install
 
-In Claude Code:
+In Claude Code, add the marketplace, then install the plugin:
 
 ```
-/plugin install couchbase --marketplace Couchbase-Ecosystem/agent-skills
+/plugin marketplace add Couchbase-Ecosystem/agent-skills
+/plugin install couchbase@couchbase-plugins
 ```
 
 ## How the MCP server runs
