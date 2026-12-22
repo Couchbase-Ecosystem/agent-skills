@@ -108,7 +108,7 @@ To move to a new server release:
 
 1. Change the pin in `plugins/couchbase/pyproject.toml`, then run `uv lock --project plugins/couchbase` and `./tools/check-lock-wheels.sh`, and commit both files. The check confirms every locked package has a pre-built wheel for macOS (Intel and Apple silicon), Linux and Windows on Python 3.11–3.14. The plugin launches with `--no-build`, so a missing wheel stops the server from starting on that platform. CI runs the same check.
 2. Update the same pin in `plugins/couchbase/mcp.json` (Codex / Cursor / Copilot CLI), the top-level `gemini-extension.json`, the `couchbase-mcp-setup` references, and `testing/sandbox/`.
-3. Bump the plugin version in every manifest under `plugins/couchbase/` (including `.github/plugin/plugin.json`), `pyproject.toml` (then `uv lock` again), `gemini-extension.json`, and the version fields in the top-level marketplace files.
+3. Bump the plugin version in every manifest under `plugins/couchbase/` (including `.github/plugin/plugin.json`), `plugins/couchbase/pyproject.toml` (then run `uv lock --project plugins/couchbase` again), `gemini-extension.json`, and the version fields in the top-level marketplace files.
 4. Run `make smoke-plugin` in `testing/sandbox/`. It installs the Claude Code plugin from your checkout, starts its locked MCP server and runs the smoke cases against a live cluster.
 
 Copilot CLI reads `plugins/couchbase/.github/plugin/plugin.json` before `plugins/couchbase/.claude-plugin/plugin.json`, so it keeps the `mcp.json` launcher and environment-based credentials. Keep the shared fields (name, description, keywords) of the two manifests in step.

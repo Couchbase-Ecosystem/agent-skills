@@ -7,7 +7,8 @@
 #     ${CLAUDE_PLUGIN_ROOT}/server.py
 # `--frozen` installs exactly what uv.lock names (with hashes) and never re-resolves.
 #
-# To upgrade the server: change the pin below, run `uv lock`, and commit both files.
+# To upgrade the server: change the pin below, run `uv lock --project plugins/couchbase` from
+# the repo root (or `uv lock` in this folder), and commit both files.
 # Keep the pin in step with mcp.json, gemini-extension.json and the setup skill's docs.
 [project]
 name = "couchbase-claude-plugin"
