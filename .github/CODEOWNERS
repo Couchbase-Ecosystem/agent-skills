@@ -3,8 +3,8 @@
 
 * @Couchbase-Ecosystem/agent-skills-maintainers @ejscribner
 
-/skills/    @Couchbase-Ecosystem/agent-skills-maintainers @ejscribner
-/mcp.json   @Couchbase-Ecosystem/agent-skills-maintainers @ejscribner
-/pyproject.toml @Couchbase-Ecosystem/agent-skills-maintainers @ejscribner
-/uv.lock    @Couchbase-Ecosystem/agent-skills-maintainers @ejscribner
-/server.py  @Couchbase-Ecosystem/agent-skills-maintainers @ejscribner
+/plugins/couchbase/skills/    @Couchbase-Ecosystem/agent-skills-maintainers @ejscribner
+/plugins/couchbase/mcp.json   @Couchbase-Ecosystem/agent-skills-maintainers @ejscribner
+/plugins/couchbase/pyproject.toml @Couchbase-Ecosystem/agent-skills-maintainers @ejscribner
+/plugins/couchbase/uv.lock    @Couchbase-Ecosystem/agent-skills-maintainers @ejscribner
+/plugins/couchbase/server.py  @Couchbase-Ecosystem/agent-skills-maintainers @ejscribner

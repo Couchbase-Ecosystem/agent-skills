@@ -2,10 +2,10 @@
 
 ## Authoring a skill
 
-Each skill lives in `skills/<skill-name>/` and must contain a `SKILL.md`. Optional supporting files:
+Each skill lives in its plugin's `skills/` folder — `plugins/couchbase/skills/<skill-name>/` for the core Couchbase plugin, `plugins/couchbase-mobile/skills/<skill-name>/` for mobile — and must contain a `SKILL.md`. Optional supporting files:
 
 ```
-skills/<skill-name>/
+plugins/<plugin>/skills/<skill-name>/
   SKILL.md                 # required — the skill playbook
   references/*.md          # optional — deep-dive reference material loaded on demand
   examples/examples.md     # optional — worked examples (also used by eval suites)
@@ -78,7 +78,7 @@ license: Apache-2.0
 ./tools/validate-skills.sh
 ```
 
-It checks every skill under `skills/` and `plugins/*/skills/`. CI runs the same checks (`.github/workflows/validate-skills.yml`).
+It checks every skill under `plugins/*/skills/`. CI runs the same checks (`.github/workflows/validate-skills.yml`).
 
 ## Testing
 
@@ -100,28 +100,16 @@ Two runners exercise a skill's behavior — see [`testing/README.md`](./testing/
 
 ## Upgrading the MCP server
 
-The Claude Code plugin starts the server from a locked environment so the Claude plugin directory can confirm exactly which Python code runs: `pyproject.toml` pins `couchbase-mcp-server`, `uv.lock` pins every dependency with hashes, and `.claude-plugin/plugin.json` launches `server.py` with `uv run --frozen`. Don't switch the Claude plugin back to a `uvx` launcher; the directory refuses it even at an exact version.
+The Claude Code plugin starts the server from a locked environment so the Claude plugin directory can confirm exactly which Python code runs. All of these files live in `plugins/couchbase/`: `pyproject.toml` pins `couchbase-mcp-server`, `uv.lock` pins every dependency with hashes, and `.claude-plugin/plugin.json` launches `server.py` with `uv run --frozen`. Don't switch the Claude plugin back to a `uvx` launcher; the directory refuses it even at an exact version.
 
 To move to a new server release:
 
-1. Change the pin in `pyproject.toml`, then run `uv lock` and `./tools/check-lock-wheels.sh`, and commit both files. The check confirms every locked package has a pre-built wheel for macOS (Intel and Apple silicon), Linux and Windows on Python 3.11–3.14. The plugin launches with `--no-build`, so a missing wheel stops the server from starting on that platform. CI runs the same check.
-2. Update the same pin in `mcp.json` (Codex / Cursor / Copilot CLI), `gemini-extension.json`, the `couchbase-mcp-setup` references, and `testing/sandbox/`.
-3. Bump the plugin version in every manifest, including `.github/plugin/plugin.json`.
+1. Change the pin in `plugins/couchbase/pyproject.toml`, then run `uv lock --project plugins/couchbase` and `./tools/check-lock-wheels.sh`, and commit both files. The check confirms every locked package has a pre-built wheel for macOS (Intel and Apple silicon), Linux and Windows on Python 3.11–3.14. The plugin launches with `--no-build`, so a missing wheel stops the server from starting on that platform. CI runs the same check.
+2. Update the same pin in `plugins/couchbase/mcp.json` (Codex / Cursor / Copilot CLI), the top-level `gemini-extension.json`, the `couchbase-mcp-setup` references, and `testing/sandbox/`.
+3. Bump the plugin version in every manifest under `plugins/couchbase/` (including `.github/plugin/plugin.json`), `pyproject.toml` (then `uv lock` again), `gemini-extension.json`, and the version fields in the top-level marketplace files.
 4. Run `make smoke-plugin` in `testing/sandbox/`. It installs the Claude Code plugin from your checkout, starts its locked MCP server and runs the smoke cases against a live cluster.
 
-Copilot CLI reads `.github/plugin/plugin.json` before `.claude-plugin/plugin.json`, so it keeps the `mcp.json` launcher and environment-based credentials. Keep the shared fields (name, description, keywords) of the two manifests in step.
-
-## Upgrading the MCP server
-
-The Claude Code plugin starts the server from a locked environment so the Claude plugin directory can confirm exactly which Python code runs: `pyproject.toml` pins `couchbase-mcp-server`, `uv.lock` pins every dependency with hashes, and `.claude-plugin/plugin.json` launches `server.py` with `uv run --frozen`. Don't switch the Claude plugin back to a `uvx` launcher; the directory refuses it even at an exact version.
-
-To move to a new server release:
-
-1. Change the pin in `pyproject.toml`, then run `uv lock` and `./tools/check-lock-wheels.sh`, and commit both files. The check confirms every locked package has a pre-built wheel for macOS (Intel and Apple silicon), Linux and Windows on Python 3.11–3.14. The plugin launches with `--no-build`, so a missing wheel stops the server from starting on that platform. CI runs the same check.
-2. Update the same pin in `mcp.json` (Codex / Cursor / Copilot CLI), `gemini-extension.json`, the `couchbase-mcp-setup` references, and `testing/sandbox/`.
-3. Bump the plugin version in every manifest, including `.github/plugin/plugin.json`.
-
-Copilot CLI reads `.github/plugin/plugin.json` before `.claude-plugin/plugin.json`, so it keeps the `mcp.json` launcher and environment-based credentials. Keep the shared fields (name, description, keywords) of the two manifests in step.
+Copilot CLI reads `plugins/couchbase/.github/plugin/plugin.json` before `plugins/couchbase/.claude-plugin/plugin.json`, so it keeps the `mcp.json` launcher and environment-based credentials. Keep the shared fields (name, description, keywords) of the two manifests in step.
 
 ## Reviewing a skill
 
@@ -129,6 +117,6 @@ Use the `tools/review-skill` meta-tool to structurally validate and quality-chec
 
 ## TODOs for maintainers
 
-- Confirm the published **org/repository URL** and update it across the manifests, `README.md`, and `skills/OWNERS.yaml`.
+- Confirm the published **org/repository URL** and update it across the manifests, `README.md`, and `plugins/couchbase/skills/OWNERS.yaml`.
 - Confirm a maintainer **contact email** for the plugin manifests if one is desired.
-- Assign real **DRIs** in `skills/OWNERS.yaml`.
+- Assign real **DRIs** in `plugins/couchbase/skills/OWNERS.yaml`.

@@ -48,7 +48,7 @@ services:
     env_file:
       - .env
     volumes:
-      - ../../:/work:ro            # repo working tree (local skills + mcp.json)
+      - ../../:/work:ro            # repo working tree (plugins/couchbase skills + mcp.json, marketplace files)
     depends_on:
       couchbase:
         condition: service_healthy

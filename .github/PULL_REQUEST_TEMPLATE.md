@@ -9,4 +9,4 @@
 - [ ] Skill is MCP-grounded and read-only by default (writes/DDL require explicit user approval)
 - [ ] `references/` used for depth; `SKILL.md` kept focused
 - [ ] Eval suite added/updated under `testing/` (if applicable)
-- [ ] `skills/OWNERS.yaml` updated (if adding a skill)
+- [ ] `plugins/couchbase/skills/OWNERS.yaml` updated (core plugin) (if adding a skill)

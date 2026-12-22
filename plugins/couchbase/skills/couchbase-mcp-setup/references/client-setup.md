@@ -123,32 +123,10 @@ One server instance connects to a single cluster, fixed at startup via `CB_CONNE
 
 ## Launch alternatives
 
-Swap the `command`/`args` in any of the blocks above.
+Instead of `uvx`, you can run the server another way:
 
-**Docker** (no Python toolchain needed). Pick the image tag for the line you want: `:1.0` tracks the `1.0.x` line (a floating tag; use an exact tag to pin, matching the uvx pin above). For a **local** cluster, use `host.docker.internal` in the connection string:
-
-```json
-{
-  "command": "docker",
-  "args": ["run", "--rm", "-i",
-    "-e", "CB_CONNECTION_STRING=couchbase://host.docker.internal",
-    "-e", "CB_USERNAME=Administrator",
-    "-e", "CB_PASSWORD=…",
-    "-e", "CB_MCP_READ_ONLY_MODE=true",
-    "couchbaseecosystem/mcp-server-couchbase:1.0"]
-}
-```
-
-(Set `CB_MCP_READ_ONLY_MODE` explicitly here too, so the access level is visible rather than inherited from the image default.)
-
-**From source** (handy while developing the server):
-
-```json
-{
-  "command": "uv",
-  "args": ["--directory", "/path/to/mcp-server-couchbase/", "run", "src/mcp_server.py"]
-}
-```
+- **Docker** (no Python toolchain needed): the server is also published as a container image. See the [Couchbase MCP server README](https://github.com/couchbase/mcp-server-couchbase#readme) for the image name, tags and `docker run` arguments. Pin an exact image tag (matching the uvx pin above), set `CB_MCP_READ_ONLY_MODE` explicitly, and for a **local** cluster use `host.docker.internal` in the connection string.
+- **From source** (handy while developing the server): follow the build-and-run steps in the [Couchbase MCP server README](https://github.com/couchbase/mcp-server-couchbase#readme).
 
 ## Streamable HTTP transport
 

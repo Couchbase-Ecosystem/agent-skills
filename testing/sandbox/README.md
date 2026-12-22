@@ -44,7 +44,7 @@ make build
 | `make smoke` | **Automated** one-per-skill gate (headless `claude -p`) on a local cluster — fast, keep green. See below. |
 | `make scenarios` | **Automated** broader curated suite (headless) — `smoke` plus more cases per skill. See below. |
 | `make sandbox-plugin` | Interactive REPL with the **Claude Code plugin installed from this checkout** (its settings pre-filled for the local cluster). Open `/plugin configure couchbase@couchbase-plugins` to see the settings dialog. |
-| `make smoke-plugin` | **Automated** smoke gate through the Claude Code plugin from this checkout — run before releasing any change to `.claude-plugin/plugin.json`, `pyproject.toml` or `uv.lock`. See below. |
+| `make smoke-plugin` | **Automated** smoke gate through the Claude Code plugin from this checkout — run before releasing any change to `plugins/couchbase/.claude-plugin/plugin.json`, `pyproject.toml` or `uv.lock`. See below. |
 | `make clean` | Tear down containers and drop the cluster volume. |
 
 > **Testing the *setup* skill.** The plain `sandbox` target **pre-wires** the
@@ -121,15 +121,15 @@ real OAuth-token inference (~4 `claude -p` calls for `smoke`, ~12 for `scenarios
   are re-seeded. (If you ever do get an auth error, your token expired — re-run
   `claude setup-token` and update `.env`.)
 - **Skills (local mode, default):** `scripts/install-skills.sh` copies
-  `/work/skills/<name>/` (with `references/`) into `~/.claude/skills/` so they
+  `/work/plugins/couchbase/skills/<name>/` (with `references/`) into `~/.claude/skills/` so they
   auto-trigger. **Plugin mode** (`SKILL_INSTALL_MODE=plugin`, set by the
   `*-plugin` targets) installs the Claude Code plugin from `/work` as a directory
   marketplace, so it tests what a Claude Code user actually gets: the manifest, its
   settings, and the locked `uv run --frozen` MCP server. **GitHub mode**
   (`SKILL_INSTALL_MODE=github`) installs the published plugin from the marketplace
   instead.
-- **MCP (local mode):** `scripts/mcp-config.gen.sh` renders the repo's
-  `mcp.json` into an absolute-path `.mcp.json` with `CB_*` resolved, passed via
+- **MCP (local mode):** `scripts/mcp-config.gen.sh` renders the plugin's
+  `plugins/couchbase/mcp.json` into an absolute-path `.mcp.json` with `CB_*` resolved, passed via
   `claude --mcp-config … --strict-mcp-config` (the `--strict` flag makes Claude
   use *only* this file — no host/project `.mcp.json` can leak in). In plugin and
   GitHub modes the plugin supplies the MCP server. In plugin mode the entrypoint

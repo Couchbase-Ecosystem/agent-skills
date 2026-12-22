@@ -12,7 +12,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "skills/**"
+      - "plugins/couchbase/skills/**"
       - "testing/**"
       - "tools/run-evals.py"
 

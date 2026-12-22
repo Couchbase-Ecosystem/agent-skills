@@ -106,7 +106,7 @@ fi
 
 # --- MCP wiring ---
 # Normally we PRE-WIRE the MCP server so the querying/optimizer skills work out of
-# the box: render an absolute-path .mcp.json from the repo's mcp.json with the
+# the box: render an absolute-path .mcp.json from plugins/couchbase/mcp.json with the
 # (now-finalized) CB_* resolved, passed via --mcp-config --strict-mcp-config.
 #   github skills: the installed plugin supplies the MCP server config instead.
 #   plugin skills: the plugin installed from /work supplies the MCP server; we fill
@@ -146,7 +146,7 @@ fi
 
 # --- plugin mode: confirm the plugin's own MCP server starts ---
 # This is the plugin's locked launch (`uv run --frozen --no-build ...` from
-# .claude-plugin/plugin.json) with the settings above substituted in. Fail fast
+# plugins/couchbase/.claude-plugin/plugin.json) with the settings above substituted in. Fail fast
 # rather than let every test case fail on a missing server.
 if [ "$MODE" = "plugin" ]; then
   echo "==> Checking the plugin's MCP server starts (first start installs its locked packages)…"

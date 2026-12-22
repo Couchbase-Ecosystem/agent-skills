@@ -26,7 +26,7 @@ Enterprise support for the Couchbase MCP Server is available by licensing Couchb
 
 ### Installation
 
-The repo at [`Couchbase-Ecosystem/agent-skills`](https://github.com/Couchbase-Ecosystem/agent-skills) is itself the plugin / marketplace source — install directly from it:
+The repo at [`Couchbase-Ecosystem/agent-skills`](https://github.com/Couchbase-Ecosystem/agent-skills) is the marketplace source; the `couchbase` plugin itself lives in [`plugins/couchbase/`](./plugins/couchbase/README.md). Install directly from the repo:
 
 | Harness | Install |
 |---|---|
@@ -45,14 +45,14 @@ After installing, connect to your cluster. In **Claude Code**, the plugin asks f
 
 If your Claude Desktop UI does not show the plugin marketplace flow, use per-skill uploads instead.
 
-1. **Create one ZIP per skill** (from repo root):
+1. **Create one ZIP per skill** (from the repo root):
    ```bash
    mkdir -p skill-zips
-   for d in skills/*; do
+   for d in plugins/couchbase/skills/*; do
      [ -d "$d" ] || continue
      name="$(basename "$d")"
      [ "$name" = "_template" ] && continue
-     zip -r "skill-zips/${name}.zip" "$d"
+     (cd plugins/couchbase/skills && zip -r "../../../skill-zips/${name}.zip" "$name")
    done
    ```
 2. **Upload each skill ZIP in Claude Desktop.** For each file in `skill-zips/`, go to **Customize → Skills → + icon → Create Skill → Upload a Skill**.
