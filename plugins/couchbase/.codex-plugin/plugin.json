@@ -35,6 +35,7 @@
       "Optimize the slow SQL++ queries and indexes in my Couchbase cluster.",
       "Design a Couchbase document data model for my use case."
     ],
+    "logo": "./.claude-plugin/icon.png",
     "brandColor": "#EC1218"
   }
 }

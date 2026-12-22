@@ -78,7 +78,9 @@ license: Apache-2.0
 ./tools/validate-skills.sh
 ```
 
-It checks every skill under `plugins/*/skills/`. CI runs the same checks (`.github/workflows/validate-skills.yml`).
+It checks every skill under `plugins/*/skills/`.
+
+The top-level `skills` is a symlink to `plugins/couchbase/skills`. Gemini CLI only loads extension skills from a `skills/` folder next to `gemini-extension.json`, so the symlink keeps the Gemini extension working. Edit skills in `plugins/couchbase/skills/`, and don't replace the symlink with a copy. CI runs the same checks (`.github/workflows/validate-skills.yml`).
 
 ## Testing
 
