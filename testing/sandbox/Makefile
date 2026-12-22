@@ -101,10 +101,10 @@ smoke scenarios: ensure-env
 
 # Claude Code plugin targets: install the plugin from this checkout (/work as a
 # directory marketplace) instead of copying skills + pre-wiring mcp.json. This
-# exercises what a Claude Code user actually gets: .claude-plugin/plugin.json, its
+# exercises what a Claude Code user actually gets: plugins/couchbase/.claude-plugin/plugin.json, its
 # userConfig settings (filled in by the entrypoint from the local cluster's creds)
 # and the locked `uv run --frozen` MCP server. Run smoke-plugin before releasing any
-# change to the plugin manifest, pyproject.toml or uv.lock.
+# change to the plugin manifest, plugins/couchbase/pyproject.toml or uv.lock.
 #
 # smoke-plugin skips couchbase-mcp-setup: the plugin always provides a connected
 # server, so the setup skill's "nothing configured yet" cases don't apply.

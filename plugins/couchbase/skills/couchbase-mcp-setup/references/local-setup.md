@@ -16,11 +16,7 @@ Open the Web Console at `http://localhost:8091` to confirm the cluster and bucke
 
 ## Quick start with Docker
 
-```bash
-docker run -d --name couchbase \
-  -p 8091-8097:8091-8097 -p 11210:11210 -p 11207:11207 \
-  couchbase/server:enterprise
-```
+To run Couchbase Server locally in a container, follow the [Couchbase Server Docker guide](https://docs.couchbase.com/server/current/install/getting-started-docker.html), which gives the image name and the ports to publish.
 
 Then:
 

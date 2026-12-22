@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Check that every package pinned in uv.lock installs from a pre-built wheel on each platform
+# Check that every package pinned in plugins/couchbase/uv.lock installs from a pre-built wheel on each platform
 # and Python version the Claude Code plugin supports.
 #
 # The plugin starts the MCP server with `uv run --frozen --no-build ...` (see
-# .claude-plugin/plugin.json), so a locked package with no wheel for a user's platform makes
+# plugins/couchbase/.claude-plugin/plugin.json), so a locked package with no wheel for a user's platform makes
 # the server fail to start there. Run this after every `uv lock`.
 #
 # Linux targets assume glibc 2.28+ (Ubuntu 18.04+, RHEL 8+); rapidfuzz needs at least that.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../plugins/couchbase"
 
 platforms=(
   x86_64-apple-darwin

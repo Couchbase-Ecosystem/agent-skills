@@ -1,6 +1,6 @@
 # Agent Skill ownership and review manifest.
 #
-# Every skill under skills/ must have an entry here. The PR template for agent
+# Every skill under plugins/couchbase/skills/ must have an entry here. The PR template for agent
 # skills should require authors to add or update an entry when a skill is added
 # or changed.
 #

@@ -24,6 +24,6 @@ jobs:
         with:
           version: "0.13.8"
       - name: Check uv.lock matches pyproject.toml
-        run: uv lock --check
-      - name: Check uv.lock installs from wheels on every platform
+        run: uv lock --check --project plugins/couchbase
+      - name: Check plugins/couchbase/uv.lock installs from wheels on every platform
         run: ./tools/check-lock-wheels.sh

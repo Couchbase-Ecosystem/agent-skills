@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Install the skills into the fresh environment, from one of three sources:
-#   local  (default) — copy skill dirs from the bind-mounted repo (/work/skills)
+#   local  (default) — copy skill dirs from the bind-mounted repo (/work/plugins/couchbase/skills)
 #                       into ~/.claude/skills so un-merged local edits are tested.
 #   plugin           — install the Claude Code plugin from the bind-mounted repo
 #                       (/work as a directory marketplace), exactly as a user would
-#                       get it: .claude-plugin/plugin.json, its userConfig settings
+#                       get it: plugins/couchbase/.claude-plugin/plugin.json, its userConfig settings
 #                       and the locked `uv run --frozen` MCP server. The settings are
 #                       filled in later by entrypoint.sh, once the cluster's
 #                       credentials are known.
@@ -21,7 +21,7 @@ case "$MODE" in
     mkdir -p "$DEST"
     shopt -s nullglob
     count=0
-    for d in /work/skills/*/; do
+    for d in /work/plugins/couchbase/skills/*/; do
       n="$(basename "$d")"
       case "$n" in _*) continue ;; esac          # skip _template etc.
       [ -f "$d/SKILL.md" ] || continue
@@ -30,7 +30,7 @@ case "$MODE" in
       count=$((count + 1))
     done
     echo "[install-skills] mode=local — copied $count skill(s) into $DEST"
-    [ "$count" -gt 0 ] || { echo "[install-skills] no skills found in /work/skills (is the repo mounted?)" >&2; exit 1; }
+    [ "$count" -gt 0 ] || { echo "[install-skills] no skills found in /work/plugins/couchbase/skills (is the repo mounted?)" >&2; exit 1; }
     ;;
   plugin)
     echo "[install-skills] mode=plugin — marketplace: /work (this checkout)"

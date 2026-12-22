@@ -35,7 +35,7 @@ import urllib.request
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SKILLS_DIR = REPO_ROOT / "skills"
+SKILLS_DIR = REPO_ROOT / "plugins" / "couchbase" / "skills"
 TESTING_DIR = REPO_ROOT / "testing"
 MAX_TOKENS = 2048
 TEMPERATURE = 0  # deterministic-as-possible scoring; cuts run-to-run flakiness
@@ -193,7 +193,7 @@ def run_execute(suites, provider, model, api_key, max_tier, show_failures=False)
             continue
         skill_md = SKILLS_DIR / name / "SKILL.md"
         if not skill_md.exists():
-            print(f"SKIP  {name}: skills/{name}/SKILL.md not found")
+            print(f"SKIP  {name}: plugins/couchbase/skills/{name}/SKILL.md not found")
             n_err += 1
             continue
         system = skill_md.read_text()

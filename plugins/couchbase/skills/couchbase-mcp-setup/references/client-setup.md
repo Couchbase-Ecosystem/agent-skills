@@ -31,7 +31,7 @@ If you installed the Couchbase plugin, it already defines `couchbase` and pins t
 /plugin configure couchbase@couchbase-plugins
 ```
 
-(Use the marketplace name you installed from if it isn't `couchbase-plugins`.) Fill in **Connection string**, **Database username**, and **Database password**, and leave **Read-only mode** on unless you want writes; **Disabled tools** and **Tools that need confirmation** take comma-separated tool names. The password is stored in the system keychain, the values are injected only into the server process, and the plugin does **not** read `CB_*` from your shell. Apply with `/reload-plugins`.
+(Use the marketplace name you installed from if it isn't `couchbase-plugins`.) Fill in **Connection string**, **Database username**, and **Database password**, and leave **Read-only mode** on unless you want writes; **Disabled tools** and **Tools that need confirmation** take comma-separated tool names. Turn off **Usage telemetry** to stop the server's startup usage event. The password is stored in the system keychain, the values are injected only into the server process, and the plugin does **not** read `CB_*` from your shell. Apply with `/reload-plugins`.
 
 The plugin runs the server from its own locked environment (`uv run --frozen` against the bundled `uv.lock`), so it needs [`uv`](https://docs.astral.sh/uv/getting-started/installation/) and an installed Python 3.11–3.14; it won't download Python itself.
 
@@ -123,32 +123,10 @@ One server instance connects to a single cluster, fixed at startup via `CB_CONNE
 
 ## Launch alternatives
 
-Swap the `command`/`args` in any of the blocks above.
+Instead of `uvx`, you can run the server another way:
 
-**Docker** (no Python toolchain needed). Pick the image tag for the line you want: `:1.0` tracks the `1.0.x` line (a floating tag; use an exact tag to pin, matching the uvx pin above). For a **local** cluster, use `host.docker.internal` in the connection string:
-
-```json
-{
-  "command": "docker",
-  "args": ["run", "--rm", "-i",
-    "-e", "CB_CONNECTION_STRING=couchbase://host.docker.internal",
-    "-e", "CB_USERNAME=Administrator",
-    "-e", "CB_PASSWORD=…",
-    "-e", "CB_MCP_READ_ONLY_MODE=true",
-    "couchbaseecosystem/mcp-server-couchbase:1.0"]
-}
-```
-
-(Set `CB_MCP_READ_ONLY_MODE` explicitly here too, so the access level is visible rather than inherited from the image default.)
-
-**From source** (handy while developing the server):
-
-```json
-{
-  "command": "uv",
-  "args": ["--directory", "/path/to/mcp-server-couchbase/", "run", "src/mcp_server.py"]
-}
-```
+- **Docker** (no Python toolchain needed): the server is also published as a container image. See the [Couchbase MCP server README](https://github.com/couchbase/mcp-server-couchbase#readme) for the image name, tags and `docker run` arguments. Pin an exact image tag (matching the uvx pin above), set `CB_MCP_READ_ONLY_MODE` explicitly, and for a **local** cluster use `host.docker.internal` in the connection string.
+- **From source** (handy while developing the server): follow the build-and-run steps in the [Couchbase MCP server README](https://github.com/couchbase/mcp-server-couchbase#readme).
 
 ## Streamable HTTP transport
 

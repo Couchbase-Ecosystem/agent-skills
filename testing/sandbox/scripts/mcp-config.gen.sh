@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Render an absolute-path, fully-resolved MCP config to stdout, derived from the
-# repo's mcp.json. We resolve `uvx` to an absolute path and substitute the live
+# plugin's mcp.json (plugins/couchbase/mcp.json). We resolve `uvx` to an absolute path and substitute the live
 # CB_* values into the env block — so we don't depend on whether `--mcp-config`
 # expands ${VAR} placeholders (it may not).
 set -euo pipefail
 
-SRC="${MCP_SOURCE:-/work/mcp.json}"
+SRC="${MCP_SOURCE:-/work/plugins/couchbase/mcp.json}"
 [ -f "$SRC" ] || { echo "mcp-config.gen: $SRC not found" >&2; exit 1; }
 
 UVX_BIN="$(command -v uvx || true)"

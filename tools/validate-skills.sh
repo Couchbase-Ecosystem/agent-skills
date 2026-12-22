@@ -2,8 +2,7 @@
 #
 # validate-skills.sh — structural validation for Couchbase Agent Skills.
 #
-# Checks every skill — the core plugin's skills/<name>/SKILL.md and each
-# bundled plugin's plugins/<plugin>/skills/<name>/SKILL.md — for:
+# Checks every plugin's skills (plugins/<plugin>/skills/<name>/SKILL.md) for:
 #   - presence of a YAML frontmatter block
 #   - required frontmatter fields: name, description
 #   - name matches the containing directory
@@ -16,9 +15,9 @@ set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-# Every skill root in the repo: the core plugin plus each bundled plugin.
-# New plugins under plugins/ are picked up automatically.
-SKILL_ROOTS=("$ROOT/skills")
+# Every skill root in the repo: one per plugin under plugins/.
+# New plugins are picked up automatically.
+SKILL_ROOTS=()
 for plugin_skills in "$ROOT"/plugins/*/skills; do
   [[ -d "$plugin_skills" ]] && SKILL_ROOTS+=("$plugin_skills")
 done
