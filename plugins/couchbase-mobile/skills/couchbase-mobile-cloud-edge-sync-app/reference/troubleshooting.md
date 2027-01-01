@@ -15,7 +15,7 @@
 | App Services takes too long | Normal provisioning time | 5–25 min is expected; do iOS setup while waiting |
 | `setup-capella.sh` exits with HTTP 403 | API key lacks Organization Owner role | Regenerate the key with the correct role |
 | `setup-capella.sh` exits with HTTP 422 | Invalid request body (region, CIDR conflict) | Change `CLOUD_REGION` or check if a free-tier cluster already exists in the project |
-| `jq: command not found` | jq not installed | `brew install jq` |
+| `jq: command not found` | jq not installed | Install jq — see https://jqlang.org/download/ |
 | Mobile app users can't authenticate | Users created with wrong channel name | `admin_channels` in the user creation call must exactly match the username |
 | Offline toggle shows "Online" after re-opening Settings, but sync is still stopped | `@State private var simulatingOffline` resets when the sheet is dismissed | Use `Binding(get:set:)` bound to `replication.isManuallyPaused` (singleton) — see iOS code gen Rule 8 |
 | Going back "Online" has no effect after dismissing/reopening Settings | Same root cause as above — `@State` reset means toggle was at `false`, tapping it called `stop()` (no-op) not `reconnect()` | Same fix — bind to singleton state |

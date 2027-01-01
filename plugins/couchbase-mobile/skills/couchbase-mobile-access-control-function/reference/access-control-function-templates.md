@@ -33,16 +33,18 @@ POST /_user/  {"name":"alice","password":"...","collection_access":{"todo":{"tod
 function(doc, oldDoc) {
   if (doc.type == "YOUR_TYPE" || (doc._deleted && oldDoc && oldDoc.type == "YOUR_TYPE")) {
 
-    var assignee = oldDoc ? oldDoc.assignee : doc.assignee;
-
-    if (!assignee) throw({forbidden: "assignee is required"});
-
-    if (!oldDoc) { requireRole("admin"); }
-
     if (doc._deleted) {
       requireRole("admin");
       return;
     }
+
+    if (!oldDoc) { requireRole("admin"); }
+
+    // Route by the CURRENT assignee (doc.assignee), never oldDoc.assignee — on a
+    // reassignment the doc must reach the NEW owner, not the previous one.
+    var assignee = doc.assignee;
+
+    if (!assignee) throw({forbidden: "assignee is required"});
 
     if (!doc.title)  throw({forbidden: "title is required"});
     if (!doc.status) throw({forbidden: "status is required"});
