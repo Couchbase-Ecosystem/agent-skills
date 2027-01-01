@@ -25,7 +25,7 @@ jq -r --arg path '/v4/organizations/{organizationId}/.../{resource}' \
   reference/capella-management-api-v4.json   # or .post / .get / .delete
 ```
 
-If the user has uploaded a newer spec JSON locally (e.g. `capella-management-api-spec.json`), use that. See `management-api.md` for when a live copy is worth fetching. The spec covers all 169 API paths in the Capella Management API v4.0 and is the definitive reference — do not guess Content-Type or body format.
+If the user has uploaded a newer spec JSON locally (e.g. `capella-management-api-spec.json`), use that. See `management-api.md` for when a live copy is worth fetching. The bundled spec is trimmed to the 25 Capella Management API v4.0 endpoints these provisioning scripts use, and is the definitive reference for them — do not guess Content-Type or body format. For any Management API endpoint outside that subset, fetch a live copy first (see `management-api.md`).
 
 ### bash correctness rules
 

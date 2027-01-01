@@ -1,15 +1,16 @@
 ### 1. Capella Management API — OpenAPI spec (for ALL `setup-capella.sh` API calls)
 
-**Use the bundled spec first: `reference/capella-management-api-v4.json`.** It's the real, full v4.0
-spec (179 paths) — already on disk, no fetch needed. Read/grep it directly, e.g.:
+**Use the bundled spec first: `reference/capella-management-api-v4.json`.** It's the real v4.0
+spec, trimmed to the 25 Management API endpoints `setup-capella.sh` actually uses — already on
+disk, no fetch needed. Read/grep it directly, e.g.:
 
 ```bash
 jq -r '.paths["/v4/organizations/{organizationId}/projects/{projectId}/clusters"].get | "\(.summary) \(.description)"' \
   reference/capella-management-api-v4.json
 ```
 
-**Only fall back to a live fetch if the bundled file is missing or you suspect it's stale**
-(Capella ships new API versions occasionally):
+**Fall back to a live fetch if the bundled file is missing, you suspect it's stale, or you need a
+Management API endpoint outside the trimmed subset above** (Capella ships new API versions occasionally):
 
 ```bash
 curl -s "https://docs.couchbase.com/cloud/management-api-reference/openapi.json" -o /tmp/capella-spec.json

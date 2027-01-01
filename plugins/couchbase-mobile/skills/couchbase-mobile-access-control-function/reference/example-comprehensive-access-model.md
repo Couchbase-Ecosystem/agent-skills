@@ -36,11 +36,15 @@ Two collections in one endpoint. `tasks` are **per-user**: each task is routed t
 ```javascript
 function(doc, oldDoc) {
   if (doc.type == "task" || (doc._deleted && oldDoc && oldDoc.type == "task")) {
-    var assignee = oldDoc ? oldDoc.assignee : doc.assignee;
-    if (!assignee) throw({forbidden: "Task must have an assignee"});
-
-    // Deletes: admin only (tombstone inherits channels)
+    // Deletes: admin only (tombstone inherits channels). Handle first, before the
+    // assignee check — a deleted doc has no body, so doc.assignee is absent here.
     if (doc._deleted) { requireRole("admin"); return; }
+
+    // Route by the CURRENT assignee (doc.assignee), never oldDoc.assignee — on a
+    // reassignment the doc must reach the NEW owner; the old value sends it back to the
+    // previous owner and the new assignee never receives it.
+    var assignee = doc.assignee;
+    if (!assignee) throw({forbidden: "Task must have an assignee"});
 
     if (!doc.title)  throw({forbidden: "title is required"});
     if (!doc.status) throw({forbidden: "status is required"});

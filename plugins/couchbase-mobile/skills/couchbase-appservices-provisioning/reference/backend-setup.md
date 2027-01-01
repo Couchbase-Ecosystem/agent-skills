@@ -24,9 +24,9 @@ The entire backend — cluster, bucket, App Service, App Endpoint, Access Contro
 ### Prerequisites
 
 - A **bash shell** with **`curl`** and **`jq`** (the script is `#!/usr/bin/env bash` and uses bash features — it does **not** run in Windows `cmd`/PowerShell directly):
-  - **macOS:** bash + curl built in; `brew install jq`. (iOS devs are on macOS.)
-  - **Linux:** bash + curl built in; `sudo apt install jq` (or `dnf install jq`).
-  - **Windows:** run it under **WSL** (recommended) or **Git Bash** — not `cmd`/PowerShell. Install jq (`sudo apt install jq` in WSL, or `winget install jqlang.jq` for Git Bash). This matters for future Android/web clients whose devs may be on Windows.
+  - **macOS:** bash + curl built in; install **jq** — see https://jqlang.org/download/. (iOS devs are on macOS.)
+  - **Linux:** bash + curl built in; install **jq** — see https://jqlang.org/download/.
+  - **Windows:** run it under **WSL** (recommended) or **Git Bash** — not `cmd`/PowerShell. Install **jq** — see https://jqlang.org/download/. This matters for future Android/web clients whose devs may be on Windows.
 - A **free Capella account** — sign up at https://cloud.couchbase.com (no credit card needed)
 - A **Capella API key with the Organization Owner role**:
   Capella UI → select your **Organization** → **Settings** → **API Keys** → **Generate Key** → enter a Key Name → under **Organization Roles** check **Organization Owner** (leave other roles, the 180-day expiration, and Allowed IP Addresses at defaults) → **Generate** → **copy or download the key** (it's shown only once in the UI, so download it to be safe). The value for `CB_API_KEY` is the **`APIKeyToken`** field in the downloaded file (shown as **API Secret** in the Capella UI)

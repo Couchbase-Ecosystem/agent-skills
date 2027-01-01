@@ -20,7 +20,7 @@
 #   12. Creates App Role 'admin' + App Users via Admin REST API
 #
 # Prerequisites:
-#   brew install jq
+#   jq — install: https://jqlang.org/download/   (curl ships with macOS and most Linux distros)
 #   Capella API key with Organization Owner role:
 #     Capella UI → select your Organization → Settings → API Keys → Generate Key (Organization Owner)
 #
@@ -68,9 +68,8 @@ trap 'echo "" >&2; echo "❌ Script failed at line $LINENO: $BASH_COMMAND" >&2' 
 for _dep in jq curl; do
   if ! command -v "$_dep" >/dev/null 2>&1; then
     echo "❌ Required tool '$_dep' is not installed or not on PATH." >&2
-    echo "   Install it, then re-run this script:" >&2
-    echo "     macOS:  brew install $_dep" >&2
-    echo "     Linux:  sudo apt-get install -y $_dep   # or your distro's package manager" >&2
+    echo "   Install it with your platform's package manager, then re-run this script." >&2
+    echo "   jq install guide: https://jqlang.org/download/   (curl ships with macOS and most Linux distros)" >&2
     exit 1
   fi
 done
@@ -287,7 +286,7 @@ log() { echo "$@" >&2; }
 check_deps() {
   for cmd in curl jq; do
     if ! command -v "$cmd" &>/dev/null; then
-      echo "❌ '$cmd' is required. Install with: brew install $cmd"
+      echo "❌ '$cmd' is required. Install it with your platform's package manager (jq: https://jqlang.org/download/)."
       exit 1
     fi
   done

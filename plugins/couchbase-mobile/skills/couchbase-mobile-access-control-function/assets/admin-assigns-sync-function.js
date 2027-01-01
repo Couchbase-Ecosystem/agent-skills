@@ -46,11 +46,14 @@ function (doc, oldDoc) {
 
   if (doc.type == DOC_TYPE || (doc._deleted && oldDoc && oldDoc.type == DOC_TYPE)) {
 
-    // Read stable identity from oldDoc on update/delete — never trust doc for these.
-    // Existence is enforced below in required-field validation (checks doc.assignee,
-    // the NEW value) — checking oldDoc.assignee here would not catch an update that
-    // clears the field.
-    var assignee = oldDoc ? oldDoc.assignee : doc.assignee;
+    // Route by the CURRENT assignee (doc.assignee), NOT oldDoc.assignee. On a
+    // reassignment the document must move to the NEW owner's channel so they receive
+    // it; Sync Gateway then sends the PREVIOUS owner a channel-removal and their local
+    // copy drops. Using oldDoc.assignee here routes the doc back to the old owner, so
+    // the new assignee never gets it (verified bug). Deletes are handled above and
+    // return before routing runs, so doc.assignee is the live value here; the
+    // required-field validation below guarantees it is set on every create/update.
+    var assignee = doc.assignee;
 
     // Deletes: admin only. Tombstone inherits channels from the previous revision.
     if (doc._deleted) {
